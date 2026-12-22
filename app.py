@@ -1,16 +1,3 @@
-### What I improved and why
-
-* Added a proper Home Dashboard: Four live summary cards, today's activity, a last-assessment summary and a copyable compound report make the app useful immediately.
-
-* Strengthened One Health intelligence: Human, animal, crop and compound information are assessed together. Possible shared risks are clearly identified without pretending to confirm a medical or environmental cause.
-
-* Improved safety and action guidance: Every assessment gives three practical next steps. Urgent symptoms receive an unmistakable emergency referral, while other results receive calm, appropriate guidance.
-
-* Improved trust, privacy and accessibility: Clear disclaimers, optional photos that are not stored, transparent local referral limitations, readable contrast, larger controls and mobile-friendly spacing.
-
-* Removed amateur presentation and misleading claims: Replaced the old generic introduction and unsupported facility naming with a professional About, How It Works, One Health, Trust & Safety and version identity. The app does not claim to send SMS, verify facilities or diagnose disease.
-
-```python
 import streamlit as st
 import pandas as pd
 import json
@@ -77,7 +64,6 @@ st.markdown(
         padding-bottom: 3rem;
     }}
 
-    /* Default readable text */
     .stMarkdown, .stMarkdown p, .stMarkdown li,
     .stMarkdown span, .stMarkdown div,
     label, [data-testid="stCaptionContainer"] {{
@@ -89,7 +75,6 @@ st.markdown(
         font-weight: 750 !important;
     }}
 
-    /* Brand header */
     .brand-header {{
         background: linear-gradient(125deg, {NAVY}, #194C65);
         padding: 30px 20px;
@@ -123,7 +108,6 @@ st.markdown(
         margin-bottom: 8px;
     }}
 
-    /* Section headings */
     .section-heading {{
         color: {NAVY} !important;
         font-size: 23px;
@@ -139,7 +123,6 @@ st.markdown(
         margin-bottom: 14px;
     }}
 
-    /* General cards */
     .info-card, .dashboard-card, .risk-card,
     .summary-card, .action-card {{
         background: #FFFFFF !important;
@@ -178,7 +161,6 @@ st.markdown(
         font-size: 23px;
     }}
 
-    /* Risk card */
     .risk-card {{
         text-align: center;
         padding: 22px;
@@ -200,7 +182,6 @@ st.markdown(
         margin-top: 8px;
     }}
 
-    /* Status boxes */
     .urgent-box {{
         background: {PALE_RED} !important;
         color: {DARK} !important;
@@ -254,7 +235,6 @@ st.markdown(
         line-height: 1.6;
     }}
 
-    /* Offline badge */
     .offline-badge {{
         display: block;
         background: #EAF6EF;
@@ -271,7 +251,6 @@ st.markdown(
         color: #145C40 !important;
     }}
 
-    /* Buttons */
     div.stButton > button,
     div.stDownloadButton > button,
     div[data-testid="stFormSubmitButton"] > button {{
@@ -300,7 +279,6 @@ st.markdown(
         color: #FFFFFF !important;
     }}
 
-    /* Metrics */
     div[data-testid="stMetric"] {{
         background: #FFFFFF !important;
         color: {DARK} !important;
@@ -317,7 +295,6 @@ st.markdown(
         color: {NAVY} !important;
     }}
 
-    /* Forms and inputs */
     div[data-testid="stForm"] {{
         background: #FFFFFF !important;
         color: {DARK} !important;
@@ -342,7 +319,6 @@ st.markdown(
         background: #FFFFFF !important;
     }}
 
-    /* Tabs */
     button[data-baseweb="tab"] {{
         color: {DARK} !important;
         min-height: 45px;
@@ -358,14 +334,12 @@ st.markdown(
         border-bottom-color: {GREEN} !important;
     }}
 
-    /* Tables */
     div[data-testid="stDataFrame"] {{
         background: #FFFFFF !important;
         border: 1px solid {BORDER};
         border-radius: 10px;
     }}
 
-    /* Footer */
     .footer {{
         background: {NAVY} !important;
         color: #FFFFFF !important;
@@ -381,7 +355,6 @@ st.markdown(
         color: #FFFFFF !important;
     }}
 
-    /* Sidebar */
     section[data-testid="stSidebar"] {{
         background: #FFFFFF !important;
     }}
@@ -390,7 +363,6 @@ st.markdown(
         color: {DARK} !important;
     }}
 
-    /* Responsive */
     @media(max-width: 650px) {{
         .main .block-container {{
             padding-left: 0.8rem;
@@ -734,6 +706,7 @@ YES_NO_UNKNOWN = [
 def today_string():
     return date.today().isoformat()
 
+
 def add_log(
     category,
     description,
@@ -758,11 +731,13 @@ def add_log(
 
     st.session_state.community_log.append(entry)
 
+
 def todays_count(records):
     return sum(
         1 for item in records
         if item.get("Day") == today_string()
     )
+
 
 def calculate_risk(
     human_count,
@@ -814,6 +789,7 @@ def calculate_risk(
         level = "LOW"
 
     return round(score, 1), level
+
 
 def identify_shared_cause(
     human_count,
@@ -881,6 +857,7 @@ def identify_shared_cause(
 
     return causes
 
+
 def save_assessment(
     human_count,
     animal_count,
@@ -914,6 +891,7 @@ def save_assessment(
         "; ".join(causes)
     )
 
+
 def show_risk(score, level):
     colors = {
         "HIGH": RED,
@@ -942,6 +920,7 @@ def show_risk(score, level):
         unsafe_allow_html=True
     )
 
+
 def emergency_check(age, symptoms):
     breathing_problem = "Difficulty breathing" in symptoms
 
@@ -953,6 +932,7 @@ def emergency_check(age, symptoms):
     )
 
     return breathing_problem or young_child_warning
+
 
 def show_emergency():
     st.markdown(
@@ -969,6 +949,7 @@ def show_emergency():
         """,
         unsafe_allow_html=True
     )
+
 
 def show_home_guidance():
     st.markdown(
@@ -989,6 +970,7 @@ def show_home_guidance():
         unsafe_allow_html=True
     )
 
+
 def safe_photo_display(uploaded_file):
     if uploaded_file is not None:
         st.image(
@@ -996,6 +978,7 @@ def safe_photo_display(uploaded_file):
             caption="Photo preview — not stored in the community log.",
             use_container_width=True
         )
+
 
 def show_action_plan(do_now, do_today, contact):
     st.markdown("### Your 3-Step Action Plan")
@@ -1035,6 +1018,7 @@ def show_action_plan(do_now, do_today, contact):
             unsafe_allow_html=True
         )
 
+
 def assessment_summary_text(result):
     location = result.get("location", {})
 
@@ -1070,11 +1054,13 @@ def assessment_summary_text(result):
 
     return "\n".join(lines)
 
+
 def record_for_today(records):
     return [
         item for item in records
         if item.get("Day") == today_string()
     ]
+
 
 # ============================================================
 # BRAND HEADER
@@ -2413,4 +2399,3 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
-```
