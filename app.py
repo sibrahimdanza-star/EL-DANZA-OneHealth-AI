@@ -90,6 +90,7 @@ st.markdown(
         font-weight: 800;
         letter-spacing: 5px;
         margin: 0;
+        text-shadow: 0 2px 5px rgba(0,0,0,0.45) !important;
     }}
 
     .brand-subtitle {{
@@ -98,6 +99,7 @@ st.markdown(
         line-height: 1.6;
         margin-top: 10px;
         font-weight: 500;
+        text-shadow: 0 2px 5px rgba(0,0,0,0.45) !important;
     }}
 
     .brand-kicker {{
@@ -106,6 +108,16 @@ st.markdown(
         letter-spacing: 2px;
         font-weight: 700;
         margin-bottom: 8px;
+        text-shadow: 0 2px 5px rgba(0,0,0,0.45) !important;
+    }}
+
+    /* HEADER TEXT VISIBILITY FIX */
+    .stMarkdown .brand-header,
+    .stMarkdown .brand-header *,
+    .brand-header,
+    .brand-header * {{
+        color: #FFFFFF !important;
+        text-shadow: 0 2px 5px rgba(0,0,0,0.45) !important;
     }}
 
     .section-heading {{
@@ -352,6 +364,14 @@ st.markdown(
     }}
 
     .footer, .footer * {{
+        color: #FFFFFF !important;
+    }}
+
+    /* FOOTER TEXT VISIBILITY FIX */
+    .stMarkdown .footer,
+    .stMarkdown .footer *,
+    .footer,
+    .footer * {{
         color: #FFFFFF !important;
     }}
 
